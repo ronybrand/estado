@@ -3,9 +3,9 @@ import org.gradle.testing.jacoco.plugins.JacocoTaskExtension
 
 plugins {
     java
-    id("org.springframework.boot") version "4.1.2"
+    id("org.springframework.boot") version "4.2.1"
     id("jacoco")
-    id("org.graalvm.buildtools.native") version "1.1.19"
+    id("org.graalvm.buildtools.native") version "1.1.21"
 }
 
 group = "br.com.rony.spring.boot"
@@ -59,24 +59,24 @@ dependencies {
         // Tomcat embutido: Incorrect Authorization (FORM auth), Authentication
         // Bypass (DIGEST, capture-replay) e Improper Access Control - todos
         // criticos, corrigidos em 11.0.25 (BOM resolvia 11.0.24).
-        implementation("org.apache.tomcat.embed:tomcat-embed-core:11.0.29") {
+        implementation("org.apache.tomcat.embed:tomcat-embed-core:11.0.30") {
             because("CVEs criticos corrigidos em 11.0.25+ (BOM do Spring Boot 4.1.1 ainda resolve 11.0.24)")
         }
         // Jackson 2.x: puxado pelo springdoc-openapi/swagger-core, que ainda
         // nao migrou pro Jackson 3 nativo do Spring Boot 4 - ver comentario
         // em AskProxyService/RateLimitFilter sobre os dois ObjectMapper
         // coexistindo.
-        implementation("com.fasterxml.jackson.core:jackson-core:2.23.0") {
+        implementation("com.fasterxml.jackson.core:jackson-core:2.23.1") {
             because("ReDoS/DoS corrigidos em 2.22.3 (BOM resolve 2.22.1)")
         }
-        implementation("com.fasterxml.jackson.core:jackson-databind:2.23.0") {
+        implementation("com.fasterxml.jackson.core:jackson-databind:2.23.1") {
             because("Multiplos CVEs corrigidos em 2.22.2/2.22.3 (BOM resolve 2.22.1)")
         }
         // Jackson 3.x: o ObjectMapper nativo do Spring Boot 4 (tools.jackson.*).
-        implementation("tools.jackson.core:jackson-core:3.3.0") {
+        implementation("tools.jackson.core:jackson-core:3.3.1") {
             because("ReDoS/DoS corrigidos em 3.1.7 (BOM resolve 3.1.5)")
         }
-        implementation("tools.jackson.core:jackson-databind:3.3.0") {
+        implementation("tools.jackson.core:jackson-databind:3.3.1") {
             because("Multiplos CVEs corrigidos em 3.1.6/3.1.7 (BOM resolve 3.1.5)")
         }
         // Uncontrolled Recursion (StackOverflow) processando entrada longa -
@@ -105,7 +105,7 @@ dependencies {
     // Swagger UI + OpenAPI - habilitado por padrao (dev-friendly), desligado
     // explicitamente em producao via env var no lib-swap.sh, mesmo padrao ja
     // usado pro CORS (API_ORIGIN_PERMITIDA) neste application.yml.
-    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0")
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0")
     // Rate limiting em memoria por IP (ADR 0016) - biblioteca Java pura, sem
     // dependencia de Redis/store externo, adequada a uma unica instancia.
     implementation("com.bucket4j:bucket4j-core:8.10.1")
